@@ -4,15 +4,23 @@
   "description": "ByThawkHR — HR Management Desktop App",
   "private": true,
   "scripts": {
+    "setup": "node scripts/setup.js",
     "dev:server": "cd server && npm run dev",
     "dev:client": "cd client && npm run dev",
     "dev": "concurrently \"npm run dev:server\" \"npm run dev:client\"",
-    "build:client": "cd client && npm run build && xcopy /E /I /Y dist ..\\electron\\app\\",
+    "build:client": "cd client && npm run build",
+    "copy:dist": "node scripts/copy-dist.js",
     "build:electron": "cd electron && npm run build",
-    "build:all": "npm run build:client && npm run build:electron",
+    "build:all": "npm run build:client && npm run copy:dist && npm run build:electron",
     "start:electron": "cd electron && npm start"
   },
   "devDependencies": {
     "concurrently": "^8.2.2"
+  },
+  "dependencies": {
+    "electron": "^42.4.0",
+    "electron-log": "^5.4.4",
+    "electron-store": "^11.0.2",
+    "electron-updater": "^6.8.9"
   }
 }

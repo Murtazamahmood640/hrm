@@ -1,0 +1,183 @@
+════════════════════════════════════════════════════════════════════════════════
+HOW TO GET YOUR SOFTWARE - SIMPLE VERSION
+════════════════════════════════════════════════════════════════════════════════
+
+YOUR QUESTION: How to download folder and where to run commands?
+
+ANSWER: 3 Simple Steps
+
+
+STEP 1: DOWNLOAD THE FOLDER
+═════════════════════════════════════════════════════════════════════════════════
+
+Option A (Using Git - Recommended):
+   1. Install Git from: https://git-scm.com/
+   2. Open Command Prompt
+   3. Copy this command and paste:
+      git clone https://github.com/Murtazamahmood640/hrm.git
+   4. Copy this command and paste:
+      cd hrm
+   5. Copy this command and paste:
+      git checkout electron-app-issues
+
+Done! You have the folder.
+
+Option B (Using ZIP - No Git needed):
+   1. Go to: https://github.com/Murtazamahmood640/hrm
+   2. Click green "Code" button
+   3. Click "Download ZIP"
+   4. Extract the ZIP file
+
+
+STEP 2: WHERE TO RUN COMMANDS
+═════════════════════════════════════════════════════════════════════════════════
+
+WINDOWS:
+   1. Open File Explorer
+   2. Go to your "hrm" folder
+   3. Click address bar (shows folder path)
+   4. Type: cmd
+   5. Press Enter
+   → Command Prompt opens in that folder
+
+MAC/LINUX:
+   1. Open Terminal
+   2. Type: cd /path/to/hrm/folder
+   3. Press Enter
+
+
+STEP 3: RUN THESE COMMANDS (One by One)
+═════════════════════════════════════════════════════════════════════════════════
+
+You should see: C:\Users\YourName\Desktop\hrm>
+                (or similar path)
+
+Copy and paste each command:
+
+   Command 1:
+   npm install
+
+   Command 2:
+   cd server && npm install && cd ..
+
+   Command 3:
+   cd client && npm install && cd ..
+
+   Command 4:
+   cd electron && npm install && cd ..
+
+   Command 5:
+   npm run build:all
+
+WAIT for "Build successful" message!
+
+
+WHERE IS MY SOFTWARE?
+═════════════════════════════════════════════════════════════════════════════════
+
+After building, go to this folder:
+
+   C:\Users\YourName\Desktop\hrm\electron\dist-electron\
+
+You'll see:
+   ByThawkHR-Portable.exe       ← THIS IS YOUR SOFTWARE!
+   ByThawkHR Setup 1.0.0.exe    ← Alternative version
+
+Size: ~150-200 MB
+
+
+WHAT NOW?
+═════════════════════════════════════════════════════════════════════════════════
+
+Copy ByThawkHR-Portable.exe to:
+   • USB drive
+   • Email to employees
+   • Upload to cloud
+   • Company network
+
+They get it → Double-click → App runs!
+No installation needed!
+
+
+TIME NEEDED
+═════════════════════════════════════════════════════════════════════════════════
+
+Downloading folder:     1-2 minutes
+Installing packages:    5-15 minutes
+Building software:      5-15 minutes
+TOTAL:                  15-45 minutes
+
+
+BEFORE YOU START
+═════════════════════════════════════════════════════════════════════════════════
+
+Install these first:
+   1. Node.js → https://nodejs.org/ (download LTS)
+   2. Git → https://git-scm.com/
+
+Then follow the steps above!
+
+
+IF SOMETHING GOES WRONG
+═════════════════════════════════════════════════════════════════════════════════
+
+Error: "npm is not recognized"
+   → Install Node.js and restart Command Prompt
+
+Error: Installation taking forever
+   → Normal! Be patient. Can take 15 minutes.
+
+Error: Build fails
+   → Make sure you're in the main hrm folder
+   → Make sure you did all 4 npm install commands
+   → Try again
+
+Can't find .exe file
+   → Go to: hrm/electron/dist-electron/
+   → Make sure build completed successfully
+
+
+QUICK REFERENCE
+═════════════════════════════════════════════════════════════════════════════════
+
+Step 1: git clone https://github.com/Murtazamahmood640/hrm.git
+Step 2: cd hrm
+Step 3: git checkout electron-app-issues
+Step 4: Open Command Prompt in hrm folder
+Step 5: npm install
+Step 6: cd server && npm install && cd ..
+Step 7: cd client && npm install && cd ..
+Step 8: cd electron && npm install && cd ..
+Step 9: npm run build:all
+Step 10: Go to: hrm/electron/dist-electron/
+Step 11: Find ByThawkHR-Portable.exe
+Step 12: Done! Share with employees!
+
+
+IMPORTANT NOTES
+═════════════════════════════════════════════════════════════════════════════════
+
+→ Run all commands from the MAIN hrm folder (where package.json is)
+→ Don't use ByThawkHR Setup 1.0.0.exe for USB (use Portable)
+→ Portable.exe = USB version (recommended)
+→ Setup.exe = Installer version (alternative)
+→ Both are created after you run: npm run build:all
+
+
+NEED MORE HELP?
+═════════════════════════════════════════════════════════════════════════════════
+
+Read these files:
+   • DOWNLOAD_AND_BUILD.md - Detailed guide
+   • VISUAL_BUILD_GUIDE.txt - Step-by-step with visuals
+   • QUICK_REFERENCE.md - One-page cheatsheet
+
+
+THAT'S IT!
+═════════════════════════════════════════════════════════════════════════════════
+
+Follow the 3 steps above and you'll have your software ready to share!
+
+Happy building!
+
+════════════════════════════════════════════════════════════════════════════════
