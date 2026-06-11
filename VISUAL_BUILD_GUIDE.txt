@@ -1,0 +1,363 @@
+VISUAL STEP-BY-STEP BUILD GUIDE
+═══════════════════════════════════════════════════════════════════════════════
+
+🎯 YOUR GOAL:
+   Download folder → Run commands → Get .exe file → Share with employees
+
+
+═══════════════════════════════════════════════════════════════════════════════
+STEP 1: DOWNLOAD THE FOLDER
+═══════════════════════════════════════════════════════════════════════════════
+
+OPTION A: Using Git (Recommended)
+
+1. Install Git
+   └─ Go to: https://git-scm.com/
+   └─ Download and install (Windows/Mac/Linux)
+
+2. Open Command Prompt
+   └─ Windows: Press Win+R → Type "cmd" → Press Enter
+   └─ Mac: Open Terminal from Applications/Utilities
+
+3. Navigate to where you want the folder
+   └─ Type: cd Desktop
+   └─ OR: cd Documents
+   └─ Press Enter
+
+4. Download the project
+   └─ Type: git clone https://github.com/Murtazamahmood640/hrm.git
+   └─ Press Enter
+   └─ Wait 1-2 minutes
+
+5. Go into the folder
+   └─ Type: cd hrm
+   └─ Press Enter
+
+6. Get the right version
+   └─ Type: git checkout electron-app-issues
+   └─ Press Enter
+
+✅ DONE! You now have the folder.
+
+
+OPTION B: Download as ZIP (No Git needed)
+
+1. Go to GitHub
+   └─ https://github.com/Murtazamahmood640/hrm
+
+2. Click green "Code" button
+   └─ Select "Download ZIP"
+
+3. Extract the ZIP file
+   └─ Right-click → Extract All
+   └─ Choose your location (Desktop/Documents)
+
+4. Open the folder
+   └─ You now have "hrm" folder
+
+✅ DONE!
+
+
+═══════════════════════════════════════════════════════════════════════════════
+STEP 2: OPEN COMMAND PROMPT IN THE CORRECT FOLDER
+═══════════════════════════════════════════════════════════════════════════════
+
+WINDOWS:
+1. Open File Explorer (Windows key + E)
+2. Navigate to your "hrm" folder
+3. Click on the address bar at the top
+4. Type: cmd
+5. Press Enter
+6. Command Prompt opens in that folder
+
+✅ Now you're ready to run commands
+
+
+MAC/LINUX:
+1. Open Terminal
+2. Type: cd /path/to/hrm
+3. Press Enter
+4. Now you're in the folder
+
+✅ Now you're ready to run commands
+
+
+═══════════════════════════════════════════════════════════════════════════════
+STEP 3: CHECK IF YOU HAVE NODE.JS
+═══════════════════════════════════════════════════════════════════════════════
+
+In your Command Prompt/Terminal, type:
+
+   node --version
+
+RESULT:
+
+✅ If you see: v16.0.0 (or any version)
+   └─ Great! Continue to Step 4
+
+❌ If you see: "not recognized" or "command not found"
+   └─ Install Node.js: https://nodejs.org/ (download LTS)
+   └─ Install it
+   └─ Close and reopen Command Prompt
+   └─ Try again
+
+
+═══════════════════════════════════════════════════════════════════════════════
+STEP 4: INSTALL DEPENDENCIES (One time only)
+═══════════════════════════════════════════════════════════════════════════════
+
+YOU ARE HERE: C:\Users\YourName\Desktop\hrm>
+
+Run these commands ONE BY ONE:
+
+COMMAND 1:
+   npm install
+   (Wait for it to complete - may take 2-5 minutes)
+   (You'll see: "added XXX packages" at the end)
+
+COMMAND 2:
+   cd server && npm install && cd ..
+   (Wait for it to complete)
+
+COMMAND 3:
+   cd client && npm install && cd ..
+   (Wait for it to complete)
+
+COMMAND 4:
+   cd electron && npm install && cd ..
+   (Wait for it to complete)
+
+✅ If all commands finish without red errors, you're ready for Step 5!
+
+⚠️ If you see red errors:
+   └─ Try running the command again
+   └─ Or check TROUBLESHOOTING section
+
+
+═══════════════════════════════════════════════════════════════════════════════
+STEP 5: BUILD YOUR SOFTWARE
+═══════════════════════════════════════════════════════════════════════════════
+
+YOU SHOULD STILL BE HERE: C:\Users\YourName\Desktop\hrm>
+
+Run this single command:
+
+   npm run build:all
+
+WHAT HAPPENS:
+   1. Compiles your React code
+   2. Bundles everything for Electron
+   3. Creates the .exe file
+   4. Takes 5-15 minutes
+
+WATCH FOR:
+   ✅ Green checkmarks or "Build successful"
+   ✅ Process finishes without red errors
+
+WAIT PATIENTLY - This is normal and takes time!
+
+
+═══════════════════════════════════════════════════════════════════════════════
+STEP 6: FIND YOUR SOFTWARE
+═══════════════════════════════════════════════════════════════════════════════
+
+After build completes, open File Explorer and go to:
+
+   C:\Users\YourName\Desktop\hrm\electron\dist-electron\
+
+YOU'LL SEE:
+
+   📁 dist-electron/
+   ├── 📄 ByThawkHR-Portable.exe        ← USE THIS ONE!
+   ├── 📄 ByThawkHR Setup 1.0.0.exe     ← Alternative
+   └── (other files you can ignore)
+
+🎉 YOUR SOFTWARE IS READY!
+
+
+═══════════════════════════════════════════════════════════════════════════════
+STEP 7: DISTRIBUTE
+═══════════════════════════════════════════════════════════════════════════════
+
+OPTION 1: Copy to USB (Recommended)
+   1. Plug USB into your PC
+   2. Copy ByThawkHR-Portable.exe to it
+   3. Give USB to employees
+   4. They plug USB → Double-click → Works!
+
+OPTION 2: Email
+   1. Email ByThawkHR-Portable.exe to employees
+   2. They download it
+   3. Double-click → Works!
+
+OPTION 3: Cloud Storage (Google Drive, OneDrive, etc)
+   1. Upload ByThawkHR-Portable.exe
+   2. Share the link
+   3. They download → Works!
+
+OPTION 4: Network Share
+   1. Copy file to company server
+   2. Employees access from network
+   3. Double-click → Works!
+
+
+═══════════════════════════════════════════════════════════════════════════════
+QUICK COMMAND REFERENCE
+═══════════════════════════════════════════════════════════════════════════════
+
+Commands to run (in order):
+
+1. npm install
+
+2. cd server && npm install && cd ..
+
+3. cd client && npm install && cd ..
+
+4. cd electron && npm install && cd ..
+
+5. npm run build:all
+
+Then find your .exe in: electron/dist-electron/
+
+
+═══════════════════════════════════════════════════════════════════════════════
+FOLDER STRUCTURE
+═══════════════════════════════════════════════════════════════════════════════
+
+hrm/                                    ← Main folder (run commands HERE)
+├── client/                             ← React app code
+├── server/                             ← Backend code
+├── electron/                           ← Electron configuration
+│   └── dist-electron/                  ← YOUR SOFTWARE GOES HERE!
+│       ├── ByThawkHR-Portable.exe      ← Main file
+│       └── ByThawkHR Setup 1.0.0.exe   ← Alternative
+├── scripts/                            ← Build scripts
+└── package.json                        ← Main config
+
+
+═══════════════════════════════════════════════════════════════════════════════
+WHAT EACH FOLDER DOES
+═══════════════════════════════════════════════════════════════════════════════
+
+client/
+└─ Your React app (the UI your employees see)
+
+server/
+└─ Your backend (stores data, handles logic)
+
+electron/
+└─ Configuration to make it work as desktop app
+└─ electron/dist-electron/ = YOUR FINAL SOFTWARE
+
+scripts/
+└─ Helper scripts (don't modify unless experienced)
+
+node_modules/
+└─ Libraries (created after npm install)
+
+
+═══════════════════════════════════════════════════════════════════════════════
+WHAT HAPPENS AT EACH STEP
+═══════════════════════════════════════════════════════════════════════════════
+
+npm install
+   ↓
+   Downloads all required libraries to your project
+
+cd server && npm install && cd ..
+   ↓
+   Installs libraries specific to your backend
+
+cd client && npm install && cd ..
+   ↓
+   Installs libraries specific to your frontend
+
+cd electron && npm install && cd ..
+   ↓
+   Installs libraries specific to the desktop app
+
+npm run build:all
+   ↓
+   Compiles React → Creates Electron app → Produces .exe
+
+
+═══════════════════════════════════════════════════════════════════════════════
+TROUBLESHOOTING
+═══════════════════════════════════════════════════════════════════════════════
+
+PROBLEM: "npm is not recognized"
+SOLUTION: Install Node.js from https://nodejs.org/
+          Restart Command Prompt after installing
+
+PROBLEM: Installation takes very long
+SOLUTION: Normal! Can take 5-15 minutes. Don't close the window.
+          Internet speed affects this.
+
+PROBLEM: Build fails with errors
+SOLUTION: 1. Make sure you're in the main hrm folder
+          2. Make sure ALL npm install commands completed
+          3. Check you have 2GB free disk space
+          4. Try again
+
+PROBLEM: Can't find .exe file
+SOLUTION: 1. Verify build completed successfully
+          2. Go to: hrm/electron/dist-electron/
+          3. Make sure folder displays hidden files
+
+PROBLEM: .exe won't run on other PC
+SOLUTION: Make sure you're using: ByThawkHR-Portable.exe (not Setup)
+          Portable version works without installation
+
+PROBLEM: Build says "command not found"
+SOLUTION: Make sure you're in the main hrm folder
+          Type: pwd (to check current folder)
+
+
+═══════════════════════════════════════════════════════════════════════════════
+TIME ESTIMATES
+═══════════════════════════════════════════════════════════════════════════════
+
+Task                    | Time
+────────────────────────────────
+Download folder         | 1-2 min
+Install dependencies    | 5-15 min
+Build software          | 5-15 min
+────────────────────────────────
+TOTAL                   | 15-45 min
+
+(Depends on your internet speed and PC speed)
+
+
+═══════════════════════════════════════════════════════════════════════════════
+SUCCESS INDICATORS
+═══════════════════════════════════════════════════════════════════════════════
+
+✅ npm install completes without errors
+✅ All 4 npm install commands succeed
+✅ "npm run build:all" shows success message
+✅ ByThawkHR-Portable.exe file exists
+✅ File is ~150-200 MB in size
+
+
+═══════════════════════════════════════════════════════════════════════════════
+FINAL CHECKLIST
+═══════════════════════════════════════════════════════════════════════════════
+
+Before sharing with employees:
+
+☐ Downloaded the hrm folder
+☐ Opened Command Prompt in hrm folder
+☐ Checked Node.js is installed (node --version)
+☐ Ran all 4 npm install commands successfully
+☐ Ran npm run build:all successfully
+☐ Found ByThawkHR-Portable.exe in dist-electron folder
+☐ File is ~150-200 MB
+☐ Ready to share!
+
+
+═══════════════════════════════════════════════════════════════════════════════
+
+You're all set!
+Next step: Follow the commands above!
+
+═══════════════════════════════════════════════════════════════════════════════
