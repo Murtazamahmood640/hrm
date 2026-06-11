@@ -59,8 +59,7 @@
       "certificatePassword": null
     },
     "portable": {
-      "artifactName": "ByThawkHR-Portable.exe",
-      "nsis": false
+      "artifactName": "ByThawkHR-Portable.exe"
     },
     "nsis": {
       "oneClick": false,
