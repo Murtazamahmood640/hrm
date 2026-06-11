@@ -45,12 +45,22 @@
     "win": {
       "target": [
         {
+          "target": "portable",
+          "arch": ["x64"]
+        },
+        {
           "target": "nsis",
           "arch": ["x64"]
         }
       ],
       "icon": "assets/icon.png",
-      "requestedExecutionLevel": "asInvoker"
+      "requestedExecutionLevel": "asInvoker",
+      "certificateFile": null,
+      "certificatePassword": null
+    },
+    "portable": {
+      "artifactName": "ByThawkHR-Portable.exe",
+      "nsis": false
     },
     "nsis": {
       "oneClick": false,

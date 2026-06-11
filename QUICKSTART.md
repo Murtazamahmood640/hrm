@@ -27,9 +27,13 @@ Client will be on: http://localhost:5174
 npm run build:all
 ```
 
-**Output:** `electron/dist-electron/ByThawkHR Setup 1.0.0.exe`
+**Outputs Created:**
+- `ByThawkHR-Portable.exe` - Copy to USB, run directly (NO installation needed)
+- `ByThawkHR Setup 1.0.0.exe` - Traditional installer (installs to Program Files)
 
-Give this `.exe` to employees.
+**Which one to use?**
+- **Portable** → For USB drives or easy sharing (recommended for most cases)
+- **Installer** → For permanent installation on company PCs
 
 ---
 
