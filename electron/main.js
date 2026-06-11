@@ -61,9 +61,34 @@ if (!gotLock) {
 const isDev = !app.isPackaged;
 const iconPath = path.join(__dirname, 'assets', 'icon.png');
 const trayIconPath = path.join(__dirname, 'assets', 'tray-icon.png');
-const appUrl = isDev
-  ? 'http://localhost:5174'                          // dev: Vite dev server
-  : `file://${path.join(process.resourcesPath, 'app', 'index.html')}`; // prod: built files
+
+// Determine the correct path to the built app
+let appPath;
+if (isDev) {
+  appPath = 'http://localhost:5174';
+} else {
+  // Try multiple possible locations for the built app
+  const possiblePaths = [
+    path.join(process.resourcesPath, 'app', 'index.html'),      // Standard electron-builder path
+    path.join(__dirname, 'app', 'index.html'),                  // Relative to electron folder
+    path.join(app.getAppPath(), 'dist', 'index.html'),          // Alternative location
+  ];
+  
+  let foundPath = null;
+  for (const checkPath of possiblePaths) {
+    const fs = require('fs');
+    if (fs.existsSync(checkPath)) {
+      foundPath = checkPath;
+      break;
+    }
+  }
+  
+  appPath = foundPath 
+    ? `file://${foundPath}` 
+    : `file://${possiblePaths[0]}`; // Fallback to standard path if none found
+}
+
+const appUrl = appPath;
 
 // ─── Create Splash Screen ─────────────────────────────────────────────────────
 function createSplash() {
@@ -106,7 +131,22 @@ function createMainWindow() {
   });
 
   // Load the React app
-  mainWindow.loadURL(appUrl);
+  log.info(`Loading app from: ${appUrl}`);
+  mainWindow.loadURL(appUrl).catch(err => {
+    log.error('Failed to load app URL:', err);
+    dialog.showErrorBox('App Loading Error', `Failed to load application from ${appUrl}. Check that all files are present.`);
+  });
+
+  // Handle any web content errors
+  mainWindow.webContents.on('crashed', () => {
+    log.error('Renderer process crashed');
+    dialog.showErrorBox('Error', 'Application crashed. Please restart.');
+  });
+
+  mainWindow.webContents.on('render-process-gone', () => {
+    log.error('Render process gone');
+    dialog.showErrorBox('Error', 'Application process terminated unexpectedly.');
+  });
 
   // Show after page loads (hide splash, show main)
   mainWindow.once('ready-to-show', () => {
@@ -226,7 +266,7 @@ function createTray() {
   });
 }
 
-// ─── Auto Updater Events ──────────────────────────────────────────────────────
+// ─── Auto Updater Events ────────────��─────────────────────────────────────────
 autoUpdater.on('update-available', (info) => {
   log.info('Update available:', info.version);
   mainWindow && mainWindow.webContents.send('update-available', info.version);
