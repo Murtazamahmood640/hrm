@@ -1,0 +1,18 @@
+ByThawkHR — End User License Agreement
+
+Copyright © 2025 ByThawk. All Rights Reserved.
+
+This software is proprietary and confidential. It is licensed for use only by
+authorized employees of your organization. Unauthorized copying, distribution,
+or modification of this software is strictly prohibited.
+
+By installing ByThawkHR, you agree to the following terms:
+
+1. USAGE: This software may only be used on devices authorized by your employer.
+2. DATA: The software transmits attendance, task, and HR data to your company's
+   secure server. This data is subject to your organization's privacy policy.
+3. UPDATES: Automatic updates may be delivered to ensure security and stability.
+4. RESTRICTIONS: You may not reverse engineer, decompile, or redistribute this software.
+5. TERMINATION: This license terminates automatically upon end of employment.
+
+For support, contact your HR or IT department.

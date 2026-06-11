@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ByThawkHR</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      height: 100vh;
+      font-family: 'Segoe UI', system-ui, sans-serif;
+      overflow: hidden;
+    }
+
+    .splash {
+      width: 480px;
+      height: 300px;
+      background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+      border-radius: 20px;
+      border: 1px solid rgba(6, 182, 212, 0.3);
+      box-shadow:
+        0 0 60px rgba(6, 182, 212, 0.15),
+        0 25px 50px rgba(0, 0, 0, 0.6),
+        inset 0 1px 0 rgba(255,255,255,0.05);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      position: relative;
+      overflow: hidden;
+      animation: fadeIn 0.4s ease;
+    }
+
+    /* Background glow orb */
+    .splash::before {
+      content: '';
+      position: absolute;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(6, 182, 212, 0.08) 0%, transparent 70%);
+      top: -50px;
+      left: 50%;
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    /* Hawk icon */
+    .logo-wrap {
+      position: relative;
+      width: 80px;
+      height: 80px;
+    }
+
+    .logo-ring {
+      position: absolute;
+      inset: -6px;
+      border-radius: 50%;
+      background: conic-gradient(from 0deg, #06b6d4, #0ea5e9, #06b6d4);
+      animation: spin 3s linear infinite;
+      opacity: 0.6;
+    }
+
+    .logo-ring::after {
+      content: '';
+      position: absolute;
+      inset: 3px;
+      border-radius: 50%;
+      background: #0f172a;
+    }
+
+    .logo-inner {
+      position: relative;
+      z-index: 1;
+      width: 80px;
+      height: 80px;
+      background: linear-gradient(135deg, #0f172a, #1e293b);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hawk-svg {
+      width: 44px;
+      height: 44px;
+      filter: drop-shadow(0 0 8px rgba(6, 182, 212, 0.6));
+    }
+
+    /* App name */
+    .brand {
+      text-align: center;
+      z-index: 1;
+    }
+
+    .brand-name {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      background: linear-gradient(135deg, #06b6d4, #0ea5e9, #38bdf8);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .brand-tag {
+      font-size: 11px;
+      color: #64748b;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    /* Loading bar */
+    .loader-wrap {
+      width: 200px;
+      height: 3px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 999px;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    .loader-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #06b6d4, #0ea5e9);
+      border-radius: 999px;
+      box-shadow: 0 0 10px rgba(6, 182, 212, 0.6);
+      animation: load 1.4s ease-in-out forwards;
+    }
+
+    .loading-text {
+      font-size: 11px;
+      color: #475569;
+      letter-spacing: 1px;
+      z-index: 1;
+      margin-top: -8px;
+      animation: pulse 1.5s ease-in-out infinite;
+    }
+
+    /* Version */
+    .version {
+      position: absolute;
+      bottom: 14px;
+      right: 18px;
+      font-size: 10px;
+      color: #334155;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    @keyframes load {
+      0%   { width: 0%; }
+      30%  { width: 45%; }
+      70%  { width: 75%; }
+      100% { width: 100%; }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 0.5; }
+      50%       { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+  <div class="splash">
+    <div class="logo-wrap">
+      <div class="logo-ring"></div>
+      <div class="logo-inner">
+        <!-- Hawk SVG icon -->
+        <svg class="hawk-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M32 8C22 8 6 20 4 36c8-4 14-2 18 2-2-6 0-12 10-14-4 8-2 14 4 18 6-4 10-12 8-20 6 4 8 12 6 20 4-2 8-8 8-16 2 6 2 14-2 20 6-2 10-8 10-18-2-16-14-20-34-20z" fill="url(#hawkGrad)"/>
+          <path d="M28 40c0 6 2 10 4 12 2-2 4-6 4-12H28z" fill="url(#hawkGrad)" opacity="0.7"/>
+          <defs>
+            <linearGradient id="hawkGrad" x1="4" y1="8" x2="60" y2="52" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#06b6d4"/>
+              <stop offset="100%" stop-color="#0ea5e9"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
+    </div>
+
+    <div class="brand">
+      <div class="brand-name">ByThawkHR</div>
+      <div class="brand-tag">Human Resource Management</div>
+    </div>
+
+    <div class="loader-wrap">
+      <div class="loader-bar"></div>
+    </div>
+    <div class="loading-text">Initializing...</div>
+
+    <div class="version">v1.0.0</div>
+  </div>
+</body>
+</html>
